@@ -8,7 +8,7 @@ def check_installed(lib_name: str):
     except PackageNotFoundError as ex:
         print(f"[Error] {lib_name} missing: {ex}")
         return False
-    
+
 
 def main():
     print('\nREAGENT STATUS: Loading reagents...\n')
@@ -23,7 +23,7 @@ def main():
     versions in poetry.lock so every install is identical.''')
     if check1 and check2:
         print("All reagents present and accounted for.")
-    
+
 
 if __name__ == '__main__':
     main()
