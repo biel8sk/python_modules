@@ -1,4 +1,6 @@
-import sys, os
+import sys
+import os
+import site
 
 
 def get_status() -> tuple[bool, str]:
@@ -6,25 +8,26 @@ def get_status() -> tuple[bool, str]:
         return (True, 'The laboratory is sealed')
     return (False, 'You are working in the open')
 
+
 def main():
     status = get_status()
-    message_success = '''
+    message_success = f'''
     SUCCESS: You are working in an isolated environment!
     Safe to install reagents without affecting the global system.
-    
+
     Reagent installation path:
-    
-    /path/to/lab_env/lib/python3.11/site-package
+
+    {site.getsitepackages()}
     '''
     message_outside_venv = '''
     WARNING: You are in the global environment!
     Every reagent you install here leaks into the whole system.
-    
+
     To seal the laboratory, run:
     python3 -m venv lab_env
     source lab_env/bin/activate # On Unix
     lab_env/Scripts/activate # On Windows
-    
+
     Then run this program again
     '''
     print(f'LABORATORY STATUS: {status[1]}\n\n')
@@ -36,7 +39,7 @@ def main():
     else:
         print('Virtual Environment: None detected')
         print(message_outside_venv)
-    
+
 
 if __name__ == '__main__':
     main()
