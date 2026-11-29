@@ -12,7 +12,10 @@ def get_database(mode):
 
 def main():
     print("ORACLE STATUS: Consulting the configuration...\n")
-    from dotenv import load_dotenv
+    try:
+        from dotenv import load_dotenv
+    except Exception:
+        print("Could not found dotenv package.")
     if not load_dotenv():
         print('Config files missing. add a .env file at root of \
                this program\n')
