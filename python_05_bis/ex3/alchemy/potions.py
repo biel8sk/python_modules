@@ -1,9 +1,5 @@
-from ex2.elements import (
-    create_fire,
-    create_water,
-    create_earth,
-    create_air,
-)
+from ...ex2.alchemy import elements as el_f
+from ...ex2 import elements as el_raw
 
 def healing_potion():
     return f"Healing potion brewed with {el_f.create_earth()} " \
