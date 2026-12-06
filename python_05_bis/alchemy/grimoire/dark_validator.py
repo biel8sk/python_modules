@@ -1,4 +1,4 @@
-from  .dark_spellbook import dark_spell_allowed_ingredients as get_allowed
+from .dark_spellbook import dark_spell_allowed_ingredients as get_allowed
 
 
 def validate_ingredients(ingredients: str):
