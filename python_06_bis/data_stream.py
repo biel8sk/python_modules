@@ -2,6 +2,8 @@ from data_processor import DataProcessor, NumericProcessor
 from data_processor import LogProcessor, TextProcessor
 from typing import Any
 
+from data_pipeline import ExportPlugin
+
 
 class DataStream():
     def __init__(self):
@@ -32,6 +34,13 @@ class DataStream():
             print(f"{name}: total {p.count} items processed, remaing " \
                   f"{len(p.data)} on processor")
 
+    def output_pipeline(self, nb: int, plugin: ExportPlugin) -> None:
+        for processor in self.procs:
+            if processor.data:
+                n = nb if len(processor.data) >= nb else len(processor.data)
+                data = [processor.output() for _ in range(n)]
+                plugin.process_output(data)
+
 
 def main():
     print("=== Code Nexus - Data Stream ===\n")
@@ -56,7 +65,7 @@ def main():
                 'log_message': 'User wil isconnected'
             }
         ],
-        42, 
+        42,
         ['Hi', 'five']
     ]
     print(f"Sending first batch of data on stream: {batch}")

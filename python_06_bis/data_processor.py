@@ -84,11 +84,11 @@ class LogProcessor(DataProcessor):
                 return True
 
 
-    def extract_str(dict) -> str:
-        return dict["log_level"] + dict["log_message"]
+    def extract_str(self, d: dict) -> str:
+        return f"{d["log_level"]}: {d["log_message"]}"
 
 
-    def ingest(self, data):
+    def ingest(self, data: dict):
         if not self.validate(data):
             raise Exception(f'Invalid input for this Processor: {data}')
         if isinstance(data, list):
