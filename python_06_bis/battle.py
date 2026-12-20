@@ -1,0 +1,34 @@
+from ex3.creature import Creature
+from ex3.factories import CreatureFactory, FlameFactory, TransformCreatureFactory
+
+
+def battle(creature1: Creature, creature2: Creature):
+    creature1.describe()
+    print(" vs.")
+    creature2.describe()
+    creature1.atack()
+    creature2.atack()
+
+
+def description(factory: CreatureFactory):
+    print("Testing factory")
+    creature_base = factory.create_base()
+    creature_evolved = factory.create_evolved()
+    creature_base.describe()
+    creature_base.atack()
+    creature_evolved.describe()
+    creature_evolved.atack()
+    print()
+    return (creature_base, creature_evolved)
+
+
+def main():
+    flame_factory = FlameFactory()
+    transform_factory = TransformCreatureFactory()
+    cr1, cr2 = description(flame_factory)
+    cr3, cr4 = description(transform_factory)
+    battle(cr1, cr3)
+
+
+if __name__ == '__main__':
+    main()
