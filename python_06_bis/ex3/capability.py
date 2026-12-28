@@ -14,11 +14,10 @@ class TransformCapability(ABC):
 
 class Shiftling(Creature, TransformCapability):
     def __init__(self):
+        super().__init__(name="Shiftling", type="Normal")
         self.transformed = False
-        self.name = "Shiftling"
-        self.type = "Normal"
 
-    def atack(self):
+    def attack(self):
         if (self.transformed):
             print(f"{self.name} shifts into a sharper form!")
         else:
@@ -34,11 +33,10 @@ class Shiftling(Creature, TransformCapability):
 
 class Morphagon(Creature, TransformCapability):
     def __init__(self):
+        super().__init__(name="Morphagon", type="Normal/Dragon")
         self.transformed = False
-        self.name = "Morphagon"
-        self.type = "Normal/Dragon"
 
-    def atack(self):
+    def attack(self):
         if (self.transformed):
             print(f"{self.name} unleashes a devastating morph strike!")
         else:

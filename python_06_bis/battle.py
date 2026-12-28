@@ -7,8 +7,8 @@ def battle(creature1: Creature, creature2: Creature):
     creature1.describe()
     print(" vs.")
     creature2.describe()
-    creature1.atack()
-    creature2.atack()
+    creature1.attack()
+    creature2.attack()
 
 
 def description(factory: CreatureFactory):
@@ -16,9 +16,9 @@ def description(factory: CreatureFactory):
     creature_base = factory.create_base()
     creature_evolved = factory.create_evolved()
     creature_base.describe()
-    creature_base.atack()
+    creature_base.attack()
     creature_evolved.describe()
-    creature_evolved.atack()
+    creature_evolved.attack()
     print()
     return (creature_base, creature_evolved)
 
