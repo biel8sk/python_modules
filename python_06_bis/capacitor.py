@@ -20,6 +20,5 @@ def main():
     cr_evolved.revert()
 
 
-
 if __name__ == '__main__':
     main()

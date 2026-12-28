@@ -1,7 +1,6 @@
 from data_processor import DataProcessor, NumericProcessor
 from data_processor import LogProcessor, TextProcessor
 from typing import Any
-
 from data_pipeline import ExportPlugin
 
 
@@ -31,7 +30,7 @@ class DataStream():
 
         for p in self.procs:
             name = type(p).__name__.replace("Processor", " Processor")
-            print(f"{name}: total {p.count} items processed, remaing " \
+            print(f"{name}: total {p.count} items processed, remaing "
                   f"{len(p.data)} on processor")
 
     def output_pipeline(self, nb: int, plugin: ExportPlugin) -> None:
@@ -52,14 +51,14 @@ def main():
     dtStream.print_processors_stats()
     print("\nRegistering Numeric Processor\n")
     dtStream.register_processor(numProcessor)
-    batch =  [
-        'Hello world', 
-        [3.14, -1, 2.71], 
+    batch = [
+        'Hello world',
+        [3.14, -1, 2.71],
         [
             {
-                'log_level': 'WARNING', 
+                'log_level': 'WARNING',
                 'log_message': 'Telnet access! Use ssh instead'
-            }, 
+            },
             {
                 'log_level': 'INFO',
                 'log_message': 'User wil isconnected'
@@ -77,7 +76,7 @@ def main():
     print("Send the same batch again")
     dtStream.process_stream(batch)
     dtStream.print_processors_stats()
-    print("\nConsume some elements from the data processors: Numeric 3 " \
+    print("\nConsume some elements from the data processors: Numeric 3 "
           "Text: 2, Log 1")
     numProcessor.output()
     numProcessor.output()

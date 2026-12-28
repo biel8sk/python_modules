@@ -1,5 +1,6 @@
 from ex3.creature import Creature
-from ex3.factories import CreatureFactory, FlameFactory, TransformCreatureFactory
+from ex3.factories import CreatureFactory
+from ex3.factories import FlameFactory, TransformCreatureFactory
 
 
 def battle(creature1: Creature, creature2: Creature):

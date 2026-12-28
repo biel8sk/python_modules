@@ -6,6 +6,7 @@ from data_processor import (
 )
 import data_stream
 
+
 class ExportPlugin(Protocol):
     def process_output(self, data: list[tuple[int, str]]) -> None:
         ...
@@ -44,20 +45,20 @@ def main():
     dt_stream.register_processor(num_processor)
     dt_stream.register_processor(txt_processor)
     dt_stream.register_processor(log_processor)
-    batch =  [
-        'Hello world', 
-        [3.14, -1, 2.71], 
+    batch = [
+        'Hello world',
+        [3.14, -1, 2.71],
         [
             {
-                'log_level': 'WARNING', 
+                'log_level': 'WARNING',
                 'log_message': 'Telnet access! Use ssh instead'
-            }, 
+            },
             {
                 'log_level': 'INFO',
                 'log_message': 'User wil isconnected'
             }
         ],
-        42, 
+        42,
         ['Hi', 'five']
     ]
     print(f"Sending first batch of data on stream: {batch}\n")
@@ -67,14 +68,14 @@ def main():
     print()
     dt_stream.print_processors_stats()
     print()
-    batch =  [
+    batch = [
         21,
-        ['I Hata AI','LLMs are terrible', 'Stay healthy'],
+        ['I Hata AI', 'LLMs are terrible', 'Stay healthy'],
         [
             {
-                'log_level': 'ERROR', 
+                'log_level': 'ERROR',
                 'log_message': '500 server crash'
-            }, 
+            },
             {
                 'log_level': 'NOTICE',
                 'log_message': 'Certificate expires in 10 days'

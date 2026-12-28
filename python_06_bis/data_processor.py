@@ -6,6 +6,7 @@ class DataProcessor(ABC):
     def __init__(self):
         self.data = []
         self.count = 0
+
     @abstractmethod
     def validate(self, data: Any) -> bool:
         ...
@@ -18,6 +19,7 @@ class DataProcessor(ABC):
         if self.count == 0:
             return (-1, "")
         return self.data.pop(0)
+
 
 class NumericProcessor(DataProcessor):
     def validate(self, data):
@@ -71,22 +73,24 @@ class LogProcessor(DataProcessor):
             for i in data:
                 if isinstance(i, dict):
                     if (any([not isinstance(k, str) for k in i.keys()])
-                        or any([not isinstance(v, str) for v in i.values()])):
+                            or any([not isinstance(v, str)
+                                    for v in i.values()])):
                         return False
                 else:
                     return False
             return True
         elif isinstance(data, dict):
             if (any([not isinstance(k, str) for k in data.keys()])
-                or any([not isinstance(v, str) for v in data.values()])):
+                    or any([not isinstance(v, str)
+                            for v in data.values()])):
                 return False
             else:
                 return True
 
-
     def extract_str(self, d: dict) -> str:
-        return f"{d["log_level"]}: {d["log_message"]}"
-
+        key = d["log_level"]
+        value = d["log_message"]
+        return f"{key}: {value}"
 
     def ingest(self, data: dict):
         if not self.validate(data):
@@ -96,14 +100,13 @@ class LogProcessor(DataProcessor):
                 self.data.append((self.count, self.extract_str(d)))
                 self.count += 1
             return
-        
         self.data.append((self.count, self.extract_str(data)))
         self.count += 1
 
 
-def test_processor(name: str, dataProcessor: DataProcessor, input_errors: list, 
-                    input_correct: list, input_without_validation, type,
-                    count_extract: int) -> None:
+def test_processor(name: str, dataProcessor: DataProcessor, input_errors: list,
+                   input_correct: list, input_without_validation, type,
+                   count_extract: int) -> None:
     print(f"Testing {name}...")
     for i in input_errors:
         print(f"    Trying to validate input {i}: {dataProcessor.validate(i)}")
@@ -123,14 +126,14 @@ def main():
     numProcessor = NumericProcessor()
     txtProcessor = TextProcessor()
     logProcessor = LogProcessor()
-    data_num = [1,2,3,4,5]
+    data_num = [1, 2, 3, 4, 5]
     data_txt = ["Hello", "World"]
     data_log = [{'log_level': 'NOTICE', 'log_message': 'Connection to server'},
                 {'log_level': 'ERROR', 'log_message': 'Unauthorized access!!'}]
     test_processor("Numeric Processor", numProcessor, [42, 'Hello'], data_num,
                    'foo', "Numeric", 3)
     print()
-    test_processor("Text Processor", txtProcessor, [42], data_txt, 3, "Text", 
+    test_processor("Text Processor", txtProcessor, [42], data_txt, 3, "Text",
                    1)
     print()
     test_processor("Log Processor", logProcessor, [2, 'Hello'], data_log, 'Hi',
