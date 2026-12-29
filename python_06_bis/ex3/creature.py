@@ -8,7 +8,7 @@ class Creature(ABC):
         super().__init__()
 
     def describe(self):
-        print(f"{self.name} is {self.type} type Creature")
+        return f"{self.name} is {self.type} type Creature"
 
     @abstractmethod
     def attack(self):

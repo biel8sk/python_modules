@@ -4,9 +4,9 @@ from ex3.factories import FlameFactory, TransformCreatureFactory
 
 
 def battle(creature1: Creature, creature2: Creature):
-    creature1.describe()
+    print(creature1.describe())
     print(" vs.")
-    creature2.describe()
+    print(creature2.describe())
     creature1.attack()
     creature2.attack()
 
@@ -15,9 +15,9 @@ def description(factory: CreatureFactory):
     print("Testing factory")
     creature_base = factory.create_base()
     creature_evolved = factory.create_evolved()
-    creature_base.describe()
+    print(creature_base.describe())
     creature_base.attack()
-    creature_evolved.describe()
+    print(creature_evolved.describe())
     creature_evolved.attack()
     print()
     return (creature_base, creature_evolved)
