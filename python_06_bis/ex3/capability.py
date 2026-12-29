@@ -4,11 +4,11 @@ from ex3.creature import Creature
 
 class TransformCapability(ABC):
     @abstractmethod
-    def transform():
+    def transform(self):
         pass
 
     @abstractmethod
-    def revert():
+    def revert(self):
         pass
 
 
@@ -19,7 +19,7 @@ class Shiftling(Creature, TransformCapability):
 
     def attack(self):
         if (self.transformed):
-            print(f"{self.name} shifts into a sharper form!")
+            print(f"{self.name} performs a boosted strike!")
         else:
             print(f"{self.name} atacks normally")
 

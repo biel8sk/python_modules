@@ -41,7 +41,9 @@ def battle(
 if __name__ == "__main__":
 
     print("\nTournament 0 (basic)")
+    print("[ (Flameling+Normal), (Shiftling+Aggressive) ]")
     opponents = [
+        (FlameFactory(), NormalStrategy()),
         (FlameFactory(), NormalStrategy()),
         (TransformCreatureFactory(), AggressiveStrategy())
     ]

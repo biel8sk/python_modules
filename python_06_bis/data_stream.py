@@ -1,7 +1,6 @@
 from data_processor import DataProcessor, NumericProcessor
 from data_processor import LogProcessor, TextProcessor
 from typing import Any
-from data_pipeline import ExportPlugin
 
 
 class DataStream():
@@ -33,7 +32,7 @@ class DataStream():
             print(f"{name}: total {p.count} items processed, remaing "
                   f"{len(p.data)} on processor")
 
-    def output_pipeline(self, nb: int, plugin: ExportPlugin) -> None:
+    def output_pipeline(self, nb: int, plugin) -> None:
         for processor in self.procs:
             if processor.data:
                 n = nb if len(processor.data) >= nb else len(processor.data)
